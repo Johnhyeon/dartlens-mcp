@@ -7,7 +7,7 @@ DartLens 도구와 응답에 붙는 결과 메타 규약입니다. 제품 소개
 | 도구 | 목적 |
 |---|---|
 | `search_company` | 종목명/종목코드 → corp_code + 기업개황. 다른 도구의 `corp_code` 에는 회사명·6자리 종목코드를 그대로 입력해도 된다(여러 회사면 후보 표시) |
-| `list_disclosures` | 기간·유형별 공시 목록 (rcept_no 반환) |
+| `list_disclosures` | 기간·유형별 공시 목록 (rcept_no 반환). `watchlist=True` 면 LeetKit 공용 관심종목의 공시만 모아서 조회(국내 종목) |
 | `get_disclosure_detail` | 짧은 공시는 본문 발췌, 긴 보고서는 인덱스 + viewer URL. `find="키워드"`로 본문 검색 |
 | `get_major_accounts` | 정기보고서 핵심 재무 (매출/영업이익/순이익/자산/부채/자본). 분기·반기 손익은 3개월/누적 컬럼 분리 |
 | `get_full_financial` | 전체 재무제표. sj_div(BS/IS/CIS/CF/SCE) 필수 |
@@ -24,6 +24,7 @@ DartLens 도구와 응답에 붙는 결과 메타 규약입니다. 제품 소개
 # 공시 흐름
 search_company("삼성전자") → corp_code "00126380"
 list_disclosures(corp_code="00126380", days=30) → rcept_no 목록
+list_disclosures(watchlist=True, days=7) → 관심종목 공시 목록 (종목코드 입력 없이)
 get_disclosure_detail(rcept_no="...") → 짧은 공시는 본문, 긴 보고서는 인덱스
 get_disclosure_detail(rcept_no="...", find="신사업") → 긴 보고서에서 키워드 매치 ±300자
 
